@@ -66,5 +66,6 @@
       "f1-score": 0.96301421487171,
       "support": 1000.0
     }
-  }
+  },
+  "single_fit_time_seconds": 0.1331
 }

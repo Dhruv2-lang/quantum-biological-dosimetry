@@ -1,3 +1,4 @@
+
 """
 PennyLane Variational Quantum Classifier (VQC) for Quantum Biological Dosimetry.
 Implements a genuine 4-qubit parameterized quantum circuit with:
@@ -26,7 +27,8 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
     confusion_matrix,
-    classification_report
+    classification_report,
+    roc_auc_score
 )
 
 import pennylane as qml
@@ -247,7 +249,11 @@ def train_and_evaluate_quantum(subset_size=360, epochs=45, batch_size=32, lr=0.0
 
     # Evaluate via thread-safe wrapper
     wrapper = TrainedQNNWrapper(qnn_checkpoint["model_state"], NUM_QUBITS, NUM_LAYERS, NUM_CLASSES)
-    y_test_pred = wrapper.predict(X_test_pca)
+    t0 = time.time()
+    y_test_prob = wrapper.predict_proba(X_test_pca)
+    inf_time = time.time() - t0
+    y_test_pred = np.argmax(y_test_prob, axis=1)
+    roc_auc = float(roc_auc_score(y_test, y_test_prob, multi_class="ovr"))
     acc = float(accuracy_score(y_test, y_test_pred))
     macro_f1 = float(f1_score(y_test, y_test_pred, average="macro"))
     weighted_f1 = float(f1_score(y_test, y_test_pred, average="weighted"))
@@ -299,6 +305,8 @@ def train_and_evaluate_quantum(subset_size=360, epochs=45, batch_size=32, lr=0.0
         "batch_size": batch_size,
         "learning_rate": lr,
         "training_time_seconds": round(train_time, 2),
+        "inference_time_seconds": round(inf_time, 4),
+        "roc_auc": round(roc_auc, 4),
         "test_sample_count": len(y_test),
         "accuracy": round(acc, 4),
         "macro_f1": round(macro_f1, 4),

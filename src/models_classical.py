@@ -1,3 +1,4 @@
+
 """
 Classical Machine Learning Models for Quantum Biological Dosimetry.
 Trains and benchmarks:
@@ -177,6 +178,14 @@ def train_and_evaluate_classical():
     t_train_svm = time.time() - t0
     
     best_svm = grid_svm.best_estimator_
+
+    # Time one fit with the chosen parameters, comparable to the other models.
+    # t_train_svm above covers the whole grid search.
+    single_svc = SVC(kernel="rbf", probability=True, class_weight="balanced",
+                     random_state=42, **grid_svm.best_params_)
+    t0 = time.time()
+    single_svc.fit(X_train, y_train_cls)
+    t_single_svm = time.time() - t0
     print(f"Best Classical SVM Parameters: {grid_svm.best_params_} (CV Macro-F1: {grid_svm.best_score_:.4f})")
 
     t0 = time.time()
@@ -199,6 +208,7 @@ def train_and_evaluate_classical():
         "roc_auc": round(float(roc_auc_score(y_test_cls, y_prob_svm, multi_class="ovr")), 4),
         "generalization_error": round(float(1.0 - accuracy_score(y_test_cls, y_pred_svm)), 4),
         "training_time_seconds": round(t_train_svm, 4),
+        "single_fit_time_seconds": round(t_single_svm, 4),
         "inference_time_seconds": round(t_inf_svm, 4),
         "confusion_matrix": confusion_matrix(y_test_cls, y_pred_svm).tolist(),
         "report": classification_report(y_test_cls, y_pred_svm, target_names=class_names, output_dict=True)

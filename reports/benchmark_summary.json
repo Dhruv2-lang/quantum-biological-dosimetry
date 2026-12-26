@@ -59,7 +59,7 @@
       "Macro-Recall": 0.9636,
       "ROC-AUC": 0.9971,
       "Generalization Error": 0.037,
-      "Training Time (s)": 8.5896,
+      "Training Time (s)": 0.1331,
       "Inference Time (s)": 0.0142,
       "Parameters / Architecture": "RBF Kernel (C=5.0, gamma=0.05)",
       "Execution Engine": "Classical CPU (LIBSVM)"
@@ -73,10 +73,10 @@
       "Weighted-F1": 0.6199,
       "Macro-Precision": 0.6309,
       "Macro-Recall": 0.605,
-      "ROC-AUC": 0.8124,
+      "ROC-AUC": 0.8627,
       "Generalization Error": 0.323,
       "Training Time (s)": 2.9,
-      "Inference Time (s)": 1.25,
+      "Inference Time (s)": 1.27,
       "Parameters / Architecture": "4 Qubits, 2 StronglyEntangling Layers (24 params)",
       "Execution Engine": "PennyLane Simulator (default.qubit)"
     },
@@ -91,8 +91,8 @@
       "Macro-Recall": 0.9607,
       "ROC-AUC": 0.9968,
       "Generalization Error": 0.041,
-      "Training Time (s)": 0.1033,
-      "Inference Time (s)": 0.3627,
+      "Training Time (s)": 0.0943,
+      "Inference Time (s)": 0.2327,
       "Parameters / Architecture": "4 Qubits, ZZFeatureMap(reps=1, linear), Fidelity Kernel",
       "Execution Engine": "Qiskit Fidelity Simulator (Statevector)"
     }

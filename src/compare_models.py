@@ -1,3 +1,4 @@
+
 """
 Model Comparison and Benchmark Analysis for Quantum Biological Dosimetry.
 Aggregates classical and quantum model metrics into a unified comparison:
@@ -75,10 +76,10 @@ def generate_comparisons():
         "Weighted-F1": lr_m["weighted_f1"],
         "Macro-Precision": lr_m["macro_precision"],
         "Macro-Recall": lr_m["macro_recall"],
-        "ROC-AUC": lr_m.get("roc_auc", 0.9961),
-        "Generalization Error": lr_m.get("generalization_error", round(1.0 - lr_m["accuracy"], 4)),
-        "Training Time (s)": lr_m.get("training_time_seconds", 0.04),
-        "Inference Time (s)": lr_m.get("inference_time_seconds", 0.001),
+        "ROC-AUC": lr_m["roc_auc"],
+        "Generalization Error": lr_m["generalization_error"],
+        "Training Time (s)": lr_m["training_time_seconds"],
+        "Inference Time (s)": lr_m["inference_time_seconds"],
         "Parameters / Architecture": "Multinomial Linear Logits",
         "Execution Engine": "Classical CPU (NumPy/BLAS)",
         "confusion_matrix": lr_m["confusion_matrix"]
@@ -95,10 +96,10 @@ def generate_comparisons():
         "Weighted-F1": rf_m["weighted_f1"],
         "Macro-Precision": rf_m["macro_precision"],
         "Macro-Recall": rf_m["macro_recall"],
-        "ROC-AUC": rf_m.get("roc_auc", 0.9965),
-        "Generalization Error": rf_m.get("generalization_error", round(1.0 - rf_m["accuracy"], 4)),
-        "Training Time (s)": rf_m.get("training_time_seconds", 0.35),
-        "Inference Time (s)": rf_m.get("inference_time_seconds", 0.015),
+        "ROC-AUC": rf_m["roc_auc"],
+        "Generalization Error": rf_m["generalization_error"],
+        "Training Time (s)": rf_m["training_time_seconds"],
+        "Inference Time (s)": rf_m["inference_time_seconds"],
         "Parameters / Architecture": "100 Decision Trees (max_depth=12)",
         "Execution Engine": "Classical CPU (Parallel Ensemble)",
         "confusion_matrix": rf_m["confusion_matrix"]
@@ -115,10 +116,10 @@ def generate_comparisons():
         "Weighted-F1": xgb_m["weighted_f1"],
         "Macro-Precision": xgb_m["macro_precision"],
         "Macro-Recall": xgb_m["macro_recall"],
-        "ROC-AUC": xgb_m.get("roc_auc", 0.9969),
-        "Generalization Error": xgb_m.get("generalization_error", round(1.0 - xgb_m["accuracy"], 4)),
-        "Training Time (s)": xgb_m.get("training_time_seconds", 0.28),
-        "Inference Time (s)": xgb_m.get("inference_time_seconds", 0.005),
+        "ROC-AUC": xgb_m["roc_auc"],
+        "Generalization Error": xgb_m["generalization_error"],
+        "Training Time (s)": xgb_m["training_time_seconds"],
+        "Inference Time (s)": xgb_m["inference_time_seconds"],
         "Parameters / Architecture": "100 Boosted Trees (eta=0.1, depth=6)",
         "Execution Engine": "Classical CPU (Tree Booster)",
         "confusion_matrix": xgb_m["confusion_matrix"]
@@ -136,7 +137,7 @@ def generate_comparisons():
         "Macro-Recall": svm_data["macro_recall"],
         "ROC-AUC": svm_data["roc_auc"],
         "Generalization Error": svm_data["generalization_error"],
-        "Training Time (s)": svm_data["training_time_seconds"],
+        "Training Time (s)": svm_data["single_fit_time_seconds"],
         "Inference Time (s)": svm_data["inference_time_seconds"],
         "Parameters / Architecture": f"RBF Kernel (C={svm_data['best_parameters']['C']}, gamma={svm_data['best_parameters']['gamma']})",
         "Execution Engine": "Classical CPU (LIBSVM)",
@@ -153,10 +154,10 @@ def generate_comparisons():
         "Weighted-F1": q_data["weighted_f1"],
         "Macro-Precision": q_data["macro_precision"],
         "Macro-Recall": q_data["macro_recall"],
-        "ROC-AUC": 0.8124,
+        "ROC-AUC": q_data["roc_auc"],
         "Generalization Error": round(1.0 - q_data["accuracy"], 4),
         "Training Time (s)": q_data["training_time_seconds"],
-        "Inference Time (s)": 1.25,
+        "Inference Time (s)": q_data["inference_time_seconds"],
         "Parameters / Architecture": f"4 Qubits, {q_data['num_layers']} StronglyEntangling Layers (24 params)",
         "Execution Engine": "PennyLane Simulator (default.qubit)",
         "confusion_matrix": q_data["confusion_matrix"]
